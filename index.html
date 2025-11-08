@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoEnergy - Smart Energy Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" fill="#0FA3B1"/>
+                    <path d="M16 8L12 16H16L16 24L20 16H16L16 8Z" fill="white"/>
+                </svg>
+                <span class="logo-text">EcoEnergy</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+                <a href="#" class="nav-link" data-page="analytics">Analytics</a>
+                <a href="#" class="nav-link" data-page="devices">Devices</a>
+                <a href="#" class="nav-link" data-page="predictions">Predictions</a>
+                <a href="#" class="nav-link" data-page="alerts">Alerts</a>
+                <a href="#" class="nav-link" data-page="settings">Settings</a>
+                <a href="#" class="nav-link" data-page="profile">Profile</a>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" id="notificationBtn">
+                    <span class="notification-icon">🔔</span>
+                    <span class="badge" id="notificationBadge">4</span>
+                </button>
+                <button class="icon-btn" id="themeToggle">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page active">
+            <div class="page-header">
+                <h1>Energy Dashboard</h1>
+                <p class="page-subtitle">Real-time monitoring and insights</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #E8F4FF;">⚡</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Today's Usage</div>
+                        <div class="stat-value" id="todayUsage">156.4 kWh</div>
+                        <div class="stat-change positive">↓ 5% from yesterday</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #FFF4E8;">💰</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Est. Monthly Cost</div>
+                        <div class="stat-value" id="monthlyCost">$187.50</div>
+                        <div class="stat-change positive">↓ $12 savings</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #E8FFE8;">🌱</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Carbon Footprint</div>
+                        <div class="stat-value" id="carbonFootprint">62.5 kg</div>
+                        <div class="stat-change neutral">Today's emissions</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #FFE8F4;">💡</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Savings Potential</div>
+                        <div class="stat-value" id="savingsPotential">18.5%</div>
+                        <div class="stat-change positive">↑ With AI tips</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Content -->
+            <div class="dashboard-grid">
+                <!-- Real-time Power Gauge -->
+                <div class="card gauge-card">
+                    <div class="card-header">
+                        <h3>Real-Time Power Usage</h3>
+                        <span class="live-indicator">🔴 LIVE</span>
+                    </div>
+                    <div class="gauge-container">
+                        <canvas id="powerGauge"></canvas>
+                        <div class="gauge-center">
+                            <div class="gauge-value" id="currentPower">6535</div>
+                            <div class="gauge-unit">Watts</div>
+                        </div>
+                    </div>
+                    <div class="gauge-info">
+                        <div class="info-item">
+                            <span class="info-label">Current Cost/Hour:</span>
+                            <span class="info-value" id="currentCost">$2.33</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cost Breakdown -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Cost Breakdown</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="costPieChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Today's Consumption -->
+                <div class="card full-width">
+                    <div class="card-header">
+                        <h3>Today's Hourly Consumption</h3>
+                        <button class="btn-secondary btn-sm">Export</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="hourlyChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Devices -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Top Energy Consumers</h3>
+                    </div>
+                    <div class="device-list" id="topDevicesList"></div>
+                </div>
+
+                <!-- Recent Alerts -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Alerts</h3>
+                        <a href="#" class="link-primary" data-page="alerts">View All</a>
+                    </div>
+                    <div class="alert-list" id="recentAlertsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Page -->
+        <div id="analyticsPage" class="page">
+            <div class="page-header">
+                <h1>Energy Analytics</h1>
+                <p class="page-subtitle">Historical trends and insights</p>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="card full-width">
+                    <div class="card-header">
+                        <h3>30-Day Consumption History</h3>
+                        <div class="btn-group">
+                            <button class="btn-secondary btn-sm active">30 Days</button>
+                            <button class="btn-secondary btn-sm">90 Days</button>
+                            <button class="btn-secondary btn-sm">1 Year</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="historicalChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Predicted vs Actual</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="predictionComparisonChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Monthly Trends</h3>
+                    </div>
+                    <div class="trend-stats">
+                        <div class="trend-item">
+                            <span class="trend-label">Average Daily Usage</span>
+                            <span class="trend-value">149.8 kWh</span>
+                        </div>
+                        <div class="trend-item">
+                            <span class="trend-label">Peak Day</span>
+                            <span class="trend-value">156.4 kWh</span>
+                        </div>
+                        <div class="trend-item">
+                            <span class="trend-label">Lowest Day</span>
+                            <span class="trend-value">142.5 kWh</span>
+                        </div>
+                        <div class="trend-item">
+                            <span class="trend-label">Total Month</span>
+                            <span class="trend-value">4,494 kWh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Devices Page -->
+        <div id="devicesPage" class="page">
+            <div class="page-header">
+                <h1>Device Management</h1>
+                <p class="page-subtitle">Monitor and control connected devices</p>
+            </div>
+
+            <div class="devices-controls">
+                <div class="search-box">
+                    <input type="text" placeholder="Search devices..." id="deviceSearch">
+                </div>
+                <select class="form-control" id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Climate Control">Climate Control</option>
+                    <option value="Lighting">Lighting</option>
+                    <option value="Appliances">Appliances</option>
+                    <option value="Kitchen">Kitchen</option>
+                    <option value="IT">IT</option>
+                </select>
+            </div>
+
+            <div class="devices-grid" id="devicesGrid"></div>
+        </div>
+
+        <!-- Predictions Page -->
+        <div id="predictionsPage" class="page">
+            <div class="page-header">
+                <h1>AI-Powered Predictions</h1>
+                <p class="page-subtitle">Machine learning forecasts and recommendations</p>
+            </div>
+
+            <div class="predictions-grid">
+                <div class="card full-width">
+                    <div class="card-header">
+                        <h3>7-Day Energy Forecast</h3>
+                        <div class="model-badge">ML Model: LSTM Neural Network</div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="forecastChart"></canvas>
+                    </div>
+                    <div class="model-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Model Accuracy</span>
+                            <span class="metric-value">94.2%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">MAE</span>
+                            <span class="metric-value">3.7 kWh</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Last Updated</span>
+                            <span class="metric-value">2 mins ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>AI Recommendations</h3>
+                    </div>
+                    <div class="recommendations-list" id="recommendationsList"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>What-If Scenarios</h3>
+                    </div>
+                    <div class="scenario-controls">
+                        <div class="form-group">
+                            <label class="form-label">Thermostat Adjustment</label>
+                            <input type="range" min="-5" max="5" value="0" class="slider" id="thermostatSlider">
+                            <div class="slider-value" id="thermostatValue">0°F</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Device Shutdown Hours</label>
+                            <input type="range" min="0" max="8" value="0" class="slider" id="shutdownSlider">
+                            <div class="slider-value" id="shutdownValue">0 hours</div>
+                        </div>
+                        <div class="scenario-result">
+                            <div class="result-label">Estimated Savings:</div>
+                            <div class="result-value" id="scenarioSavings">$0.00/day</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts Page -->
+        <div id="alertsPage" class="page">
+            <div class="page-header">
+                <h1>Alerts &amp; Notifications</h1>
+                <p class="page-subtitle">Real-time anomaly detection and warnings</p>
+            </div>
+
+            <div class="alerts-controls">
+                <div class="btn-group">
+                    <button class="btn-secondary btn-sm active" data-severity="all">All</button>
+                    <button class="btn-secondary btn-sm" data-severity="high">High</button>
+                    <button class="btn-secondary btn-sm" data-severity="medium">Medium</button>
+                    <button class="btn-secondary btn-sm" data-severity="low">Low</button>
+                </div>
+                <button class="btn-primary btn-sm" id="clearAlertsBtn">Clear All</button>
+            </div>
+
+            <div class="alerts-feed" id="alertsFeed"></div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settingsPage" class="page">
+            <div class="page-header">
+                <h1>Settings</h1>
+                <p class="page-subtitle">Configure your preferences</p>
+            </div>
+
+            <div class="settings-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Notification Preferences</h3>
+                    </div>
+                    <div class="settings-form">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">Email Notifications</div>
+                                <div class="setting-desc">Receive alerts via email</div>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">Push Notifications</div>
+                                <div class="setting-desc">Browser push notifications</div>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">SMS Alerts</div>
+                                <div class="setting-desc">Critical alerts via SMS</div>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Alert Thresholds</h3>
+                    </div>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label class="form-label">High Usage Threshold (kWh)</label>
+                            <input type="number" class="form-control" value="200">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Cost Alert Threshold ($)</label>
+                            <input type="number" class="form-control" value="250">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Anomaly Sensitivity</label>
+                            <select class="form-control">
+                                <option>Low</option>
+                                <option selected>Medium</option>
+                                <option>High</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Data Preferences</h3>
+                    </div>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label class="form-label">Energy Unit</label>
+                            <select class="form-control">
+                                <option selected>kWh</option>
+                                <option>kW</option>
+                                <option>Wh</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Currency</label>
+                            <select class="form-control">
+                                <option selected>USD ($)</option>
+                                <option>EUR (€)</option>
+                                <option>GBP (£)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Time Format</label>
+                            <select class="form-control">
+                                <option selected>12-hour</option>
+                                <option>24-hour</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <button class="btn-primary">Save Changes</button>
+                <button class="btn-secondary">Reset to Defaults</button>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page">
+            <div class="page-header">
+                <h1>Profile</h1>
+                <p class="page-subtitle">Your account information</p>
+            </div>
+
+            <div class="profile-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Personal Information</h3>
+                    </div>
+                    <div class="profile-form">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" value="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" value="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-control" value="123 Main Street">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Building Type</label>
+                            <select class="form-control">
+                                <option selected>Residential</option>
+                                <option>Commercial</option>
+                                <option>Industrial</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Subscription</h3>
+                    </div>
+                    <div class="subscription-info">
+                        <div class="subscription-plan">
+                            <div class="plan-badge">Premium Plan</div>
+                            <div class="plan-price">$29.99/month</div>
+                        </div>
+                        <div class="plan-features">
+                            <div class="feature-item">✓ Real-time monitoring</div>
+                            <div class="feature-item">✓ AI predictions</div>
+                            <div class="feature-item">✓ Unlimited devices</div>
+                            <div class="feature-item">✓ Priority support</div>
+                            <div class="feature-item">✓ Advanced analytics</div>
+                        </div>
+                        <button class="btn-outline full-width">Manage Subscription</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
